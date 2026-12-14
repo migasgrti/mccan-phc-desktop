@@ -1,4 +1,4 @@
-Local  nCount, cSQL, cFields, lRESULT, cSQL2, RadicalSub
+Local  nCount, cSQL, cFields, lRESULT, cSQL2, RadicalSub, cNomeEmpresa, cPrefixoMcCann
 Declare cBDs[5]
 
 ** Inicializa array de bases de dados de destinos
@@ -11,6 +11,10 @@ RadicalSub ="1"
 lRESULT = .T.
 NrCont = ""
 
+cNomeEmpresa = Allt(Upper(m.ch_empresa))
+cNomeEmpresa = Iif(cNomeEmpresa == "HORA", "MCCANN", cNomeEmpresa)
+cPrefixoMcCann = Iif(cNomeEmpresa == "AYE", "MCE", "Hora")
+
 If sfl.adding
 	NrCont = fl.ncont
 Else
@@ -19,7 +23,7 @@ Endif
 
 
 For nCount = 1 To Alen(cBDs)
-	If At(Allt(Upper(m.ch_empresa)), Allt(Upper(cBDs[nCount]))) > 0
+	If At(cNomeEmpresa, Allt(Upper(cBDs[nCount]))) > 0
 		Loop
 	Endif
 	Flag = 0
@@ -30,7 +34,7 @@ For nCount = 1 To Alen(cBDs)
 		If Reccount("crsFL")=0
 			If Pergunta("Pretende copiar este produto para a empresa " + cBDs[nCount] + "?")
 				** Lista de campos a copiar
-				cFields =  "flstamp, ncont, pncont, nome,u_codext, nome2,morada, local, codpost, telefone,email,contacto, c1func, c1tele, c1fax, c1email, c2tacto,"
+				cFields =  "flstamp, ncont, pncont, nome,u_codext, nome2,morada, local, codpost, pscm, pscmdesc, telefone,email,contacto, c1func, c1tele, c1fax, c1email, c2tacto,"
 				cFields2 = cFields + "c2func,c2tele,c2fax,c2email, c3tacto, c3func, c3tele, c3fax, c3email,tpdesc"
 				cFields3 = cFields2 + ",descregiva,moeda,nib,obs,ccusto,bic,iban,fref,conta,czonag,numcontrepres,tabiva,vencimento,pais,no,radicaltipoemp,operext,nocredit,sujirs"
 				If fl.radicaltipoemp <> 1
@@ -49,6 +53,8 @@ For nCount = 1 To Alen(cBDs)
 				cSQL = cSQL + ",'" + fl.morada + "'"
 				cSQL = cSQL + ",'" + fl.Local + "'"
 				cSQL = cSQL + ",'" + fl.codpost + "'"
+				cSQL = cSQL + ",'" + Strtran(fl.pscm,"'","''") + "'"
+				cSQL = cSQL + ",'" + Strtran(fl.pscmdesc,"'","''") + "'"
 				cSQL = cSQL + ",'" + fl.telefone + "'"
 				cSQL = cSQL + ",'" + fl.email + "'"
 				cSQL = cSQL + ",'" + fl.contacto + "'"
@@ -79,7 +85,7 @@ For nCount = 1 To Alen(cBDs)
 					cCustoCh = Substr(Allt(fl.ccusto),4,Len(Allt(fl.ccusto)))
 					Do Case
 						Case cBDs(nCount) = "PHCMcCann"
-							cSQL = cSQL + ",'Hora" + cCustoCh + "'"
+							cSQL = cSQL + ",'" + cPrefixoMcCann + cCustoCh + "'"
 						Case   cBDs(nCount) = "PHCAYE"
 							cSQL = cSQL + ",'AYE" + cCustoCh + "'"
 						Case  cBDs(nCount) = "PHCExperientia"
@@ -227,6 +233,8 @@ For nCount = 1 To Alen(cBDs)
         cSQL2 = cSQL2 + " ,fl.morada='" + fl.morada + "'"
         cSQL2 = cSQL2 + " ,fl.local='" + fl.Local + "'"
         cSQL2 = cSQL2 + " ,fl.codpost='" + fl.codpost + "'"
+        cSQL2 = cSQL2 + " ,fl.pscm='" + Strtran(fl.pscm,"'","''") + "'"
+        cSQL2 = cSQL2 + " ,fl.pscmdesc='" + Strtran(fl.pscmdesc,"'","''") + "'"
         cSQL2 = cSQL2 + " ,fl.telefone='" + fl.telefone + "'"
         cSQL2 = cSQL2 + " ,fl.contacto='" + fl.contacto + "'"
         cSQL2 = cSQL2 + " ,fl.c1func='" + fl.c1func + "'"
@@ -258,7 +266,7 @@ For nCount = 1 To Alen(cBDs)
           cCustoCh = Substr(Allt(fl.ccusto),4,Len(Allt(fl.ccusto)))
           Do Case
             Case cBDs(nCount) = "PHCMcCann"
-              cSQL2 = cSQL2 + " ,fl.ccusto='Hora" + cCustoCh + "'"
+              cSQL2 = cSQL2 + " ,fl.ccusto='" + cPrefixoMcCann + cCustoCh + "'"
             Case   cBDs(nCount) = "PHCAYE"
               cSQL2 = cSQL2 + " ,fl.ccusto='AYE" + cCustoCh + "'"
             Case  cBDs(nCount) = "PHCExperientia"

@@ -197,121 +197,123 @@ For nCount = 1 To Alen(cBDs)
 			Endif
 
 		Else
-			*****VALIDA RADICAL
-			If crsfl.radicaltipoemp <> fl.radicaltipoemp
-				If Pergunta ("Foi encontrado um Radical diferente na empresa " +cBDs[nCount]+   ". Deseja alterar no destino?" )
-					Flag = 1
-					ContaLen = (Len(fl.Conta)-4)
-					NovoRadical = ""
-					NovoRadical =	Val(Inputbox("Por favor digite o radical para a empresa: " + cBDs(nCount), "Radical Empresa"))
+      If Pergunta("Pretende atualizar este produto para a empresa " + cBDs[nCount] + "?")
+        *****VALIDA RADICAL
+        If crsfl.radicaltipoemp <> fl.radicaltipoemp
+          If Pergunta ("Foi encontrado um Radical diferente na empresa " +cBDs[nCount]+   ". Deseja alterar no destino?" )
+            Flag = 1
+            ContaLen = (Len(fl.Conta)-4)
+            NovoRadical = ""
+            NovoRadical =	Val(Inputbox("Por favor digite o radical para a empresa: " + cBDs(nCount), "Radical Empresa"))
 
 
-					FlConta  = Left(fl.Conta,3) + astr(NovoRadical) + Right(fl.Conta,ContaLen)
-					cSqlChange = "fl.radicaltipoemp = " + astr(NovoRadical) + ", fl.conta = '" + FlConta + "',"
-				Endif
-			Endif
+            FlConta  = Left(fl.Conta,3) + astr(NovoRadical) + Right(fl.Conta,ContaLen)
+            cSqlChange = "fl.radicaltipoemp = " + astr(NovoRadical) + ", fl.conta = '" + FlConta + "',"
+          Endif
+        Endif
 
-			** Foi encontrado registo equivalente
-			**strings**
-			cSQL2 = ""
-			cSQL2 = cSQL2 + "UPDATE " + cBDs[nCount] + ".dbo.fl set "
-			If Flag = 1
-				cSQL2 = cSQL2 + cSqlChange
-			Endif
-			cSQL2 = cSQL2 + " fl.ncont='" + fl.ncont + "'"
-			cSQL2 = cSQL2 + " ,fl.pncont='" + fl.pncont + "'"
-			cSQL2 = cSQL2 + " ,fl.nome='" + fl.Nome + "'"
-			*cSQL2 = cSQL2 + " ,fl.u_codext='" + fl.u_codext + "'"
-			cSQL2 = cSQL2 + " ,fl.nome2='" + fl.nome2 + "'"
-			cSQL2 = cSQL2 + " ,fl.morada='" + fl.morada + "'"
-			cSQL2 = cSQL2 + " ,fl.local='" + fl.Local + "'"
-			cSQL2 = cSQL2 + " ,fl.codpost='" + fl.codpost + "'"
-			cSQL2 = cSQL2 + " ,fl.telefone='" + fl.telefone + "'"
-			cSQL2 = cSQL2 + " ,fl.contacto='" + fl.contacto + "'"
-			cSQL2 = cSQL2 + " ,fl.c1func='" + fl.c1func + "'"
-			cSQL2 = cSQL2 + " ,fl.c1tele='" + fl.c1tele + "'"
-			cSQL2 = cSQL2 + " ,fl.c1fax='" + fl.c1fax + "'"
-			cSQL2 = cSQL2 + " ,fl.c1email='" + fl.c1email + "'"
-			cSQL2 = cSQL2 + " ,fl.c2tacto='" + fl.c2tacto + "'"
-			cSQL2 = cSQL2 + " ,fl.c2func='" + fl.c2func + "'"
-			cSQL2 = cSQL2 + " ,fl.c2tele='" + fl.c2tele + "'"
-			cSQL2 = cSQL2 + " ,fl.c2fax='" + fl.c2fax + "'"
-			cSQL2 = cSQL2 + " ,fl.c2email='" + fl.c2email + "'"
-			cSQL2 = cSQL2 + " ,fl.c3tacto='" + fl.c3tacto + "'"
-			cSQL2 = cSQL2 + " ,fl.c3func='" + fl.c3func + "'"
-			cSQL2 = cSQL2 + " ,fl.c3tele='" + fl.c3tele + "'"
-			cSQL2 = cSQL2 + " ,fl.c3fax='" + fl.c3fax + "'"
-			cSQL2 = cSQL2 + " ,fl.c3email='" + fl.c3email + "'"
-			cSQL2 = cSQL2 + " ,fl.tpdesc='" + fl.tpdesc + "'"
-			cSQL2 = cSQL2 + " ,fl.descregiva='" + fl.descregiva + "'"
-			cSQL2 = cSQL2 + " ,fl.ousrinis='" + fl.ousrinis + "'"
-			cSQL2 = cSQL2 + " ,fl.usrinis='" + fl.usrinis + "'"
-			cSQL2 = cSQL2 + " ,fl.moeda='" + fl.moeda + "'"
-			cSQL2 = cSQL2 + " ,fl.obs='" + fl.obs + "'"
-			cCustoCh =""
-			If Allt(fl.ccusto) == ""
-				cCustoCh =""
-				cSQL2 = cSQL2 + " ,fl.ccusto=''"
-			Else
+        ** Foi encontrado registo equivalente
+        **strings**
+        cSQL2 = ""
+        cSQL2 = cSQL2 + "UPDATE " + cBDs[nCount] + ".dbo.fl set "
+        If Flag = 1
+          cSQL2 = cSQL2 + cSqlChange
+        Endif
+        cSQL2 = cSQL2 + " fl.ncont='" + fl.ncont + "'"
+        cSQL2 = cSQL2 + " ,fl.pncont='" + fl.pncont + "'"
+        cSQL2 = cSQL2 + " ,fl.nome='" + fl.Nome + "'"
+        *cSQL2 = cSQL2 + " ,fl.u_codext='" + fl.u_codext + "'"
+        cSQL2 = cSQL2 + " ,fl.nome2='" + fl.nome2 + "'"
+        cSQL2 = cSQL2 + " ,fl.morada='" + fl.morada + "'"
+        cSQL2 = cSQL2 + " ,fl.local='" + fl.Local + "'"
+        cSQL2 = cSQL2 + " ,fl.codpost='" + fl.codpost + "'"
+        cSQL2 = cSQL2 + " ,fl.telefone='" + fl.telefone + "'"
+        cSQL2 = cSQL2 + " ,fl.contacto='" + fl.contacto + "'"
+        cSQL2 = cSQL2 + " ,fl.c1func='" + fl.c1func + "'"
+        cSQL2 = cSQL2 + " ,fl.c1tele='" + fl.c1tele + "'"
+        cSQL2 = cSQL2 + " ,fl.c1fax='" + fl.c1fax + "'"
+        cSQL2 = cSQL2 + " ,fl.c1email='" + fl.c1email + "'"
+        cSQL2 = cSQL2 + " ,fl.c2tacto='" + fl.c2tacto + "'"
+        cSQL2 = cSQL2 + " ,fl.c2func='" + fl.c2func + "'"
+        cSQL2 = cSQL2 + " ,fl.c2tele='" + fl.c2tele + "'"
+        cSQL2 = cSQL2 + " ,fl.c2fax='" + fl.c2fax + "'"
+        cSQL2 = cSQL2 + " ,fl.c2email='" + fl.c2email + "'"
+        cSQL2 = cSQL2 + " ,fl.c3tacto='" + fl.c3tacto + "'"
+        cSQL2 = cSQL2 + " ,fl.c3func='" + fl.c3func + "'"
+        cSQL2 = cSQL2 + " ,fl.c3tele='" + fl.c3tele + "'"
+        cSQL2 = cSQL2 + " ,fl.c3fax='" + fl.c3fax + "'"
+        cSQL2 = cSQL2 + " ,fl.c3email='" + fl.c3email + "'"
+        cSQL2 = cSQL2 + " ,fl.tpdesc='" + fl.tpdesc + "'"
+        cSQL2 = cSQL2 + " ,fl.descregiva='" + fl.descregiva + "'"
+        cSQL2 = cSQL2 + " ,fl.ousrinis='" + fl.ousrinis + "'"
+        cSQL2 = cSQL2 + " ,fl.usrinis='" + fl.usrinis + "'"
+        cSQL2 = cSQL2 + " ,fl.moeda='" + fl.moeda + "'"
+        cSQL2 = cSQL2 + " ,fl.obs='" + fl.obs + "'"
+        cCustoCh =""
+        If Allt(fl.ccusto) == ""
+          cCustoCh =""
+          cSQL2 = cSQL2 + " ,fl.ccusto=''"
+        Else
 
-				cCustoCh = Substr(Allt(fl.ccusto),4,Len(Allt(fl.ccusto)))
-				Do Case
-					Case cBDs(nCount) = "PHCMcCann"
-						cSQL2 = cSQL2 + " ,fl.ccusto='Hora" + cCustoCh + "'"
-					Case   cBDs(nCount) = "PHCAYE"
-						cSQL2 = cSQL2 + " ,fl.ccusto='AYE" + cCustoCh + "'"
-					Case  cBDs(nCount) = "PHCExperientia"
-						cSQL2 = cSQL2 + " ,fl.ccusto='EXP" + cCustoCh + "'"
-					Case  cBDs(nCount) = "PHCKiyomi"
-						cSQL2 = cSQL2 + " ,fl.ccusto='KIY" + cCustoCh + "'"
-					Case  cBDs(nCount) = "PHCKyoho"
-						cSQL2 = cSQL2 + " ,fl.ccusto='KYO" + cCustoCh + "'"
-					Otherwise
-						cSQL2 = cSQL2 + " ,fl.ccusto='" + cCustoCh + "'"
-				Endcase
-			Endif
+          cCustoCh = Substr(Allt(fl.ccusto),4,Len(Allt(fl.ccusto)))
+          Do Case
+            Case cBDs(nCount) = "PHCMcCann"
+              cSQL2 = cSQL2 + " ,fl.ccusto='Hora" + cCustoCh + "'"
+            Case   cBDs(nCount) = "PHCAYE"
+              cSQL2 = cSQL2 + " ,fl.ccusto='AYE" + cCustoCh + "'"
+            Case  cBDs(nCount) = "PHCExperientia"
+              cSQL2 = cSQL2 + " ,fl.ccusto='EXP" + cCustoCh + "'"
+            Case  cBDs(nCount) = "PHCKiyomi"
+              cSQL2 = cSQL2 + " ,fl.ccusto='KIY" + cCustoCh + "'"
+            Case  cBDs(nCount) = "PHCKyoho"
+              cSQL2 = cSQL2 + " ,fl.ccusto='KYO" + cCustoCh + "'"
+            Otherwise
+              cSQL2 = cSQL2 + " ,fl.ccusto='" + cCustoCh + "'"
+          Endcase
+        Endif
 
-			cSQL2 = cSQL2 + " ,fl.bic='" + fl.bic + "'"
-			cSQL2 = cSQL2 + " ,fl.iban='" + fl.iban + "'"
-			cSQL2 = cSQL2 + " ,fl.fref='" + fl.fref + "'"
-			cSQL2 = cSQL2 + " ,fl.czonag='" + fl.czonag + "'"
-			cSQL2 = cSQL2 + " ,fl.numcontrepres='" + fl.numcontrepres + "'"
+        cSQL2 = cSQL2 + " ,fl.bic='" + fl.bic + "'"
+        cSQL2 = cSQL2 + " ,fl.iban='" + fl.iban + "'"
+        cSQL2 = cSQL2 + " ,fl.fref='" + fl.fref + "'"
+        cSQL2 = cSQL2 + " ,fl.czonag='" + fl.czonag + "'"
+        cSQL2 = cSQL2 + " ,fl.numcontrepres='" + fl.numcontrepres + "'"
 
-			**numericos**
-			cSQL2 = cSQL2 + " ,fl.tabiva =" + Allt(Str(fl.tabiva,1))
-			cSQL2 = cSQL2 + " ,fl.vencimento =" + Allt(Str(fl.vencimento,3))
-			cSQL2 = cSQL2 + " ,fl.pais =" + Allt(Str(fl.pais,1))
-			cSQL2 = cSQL2 + " ,fl.no =" + Allt(Str(fl.no,10))
-			**logicos**
-			cSQL2 = cSQL2 + ",fl.operext=" + Iif(fl.operext,"1","0")
-			cSQL2 = cSQL2 + ",fl.nocredit=" + Iif(fl.nocredit,"1","0")
-			cSQL2 = cSQL2 + ",fl.sujirs=" + Iif(fl.sujirs,"1","0")
-			cSQL2 = cSQL2 + ",fl.inactivo=" + Iif(fl.inactivo,"1","0")
-			cSQL2 = cSQL2 + " WHERE ncont='" + NrCont + "'"
+        **numericos**
+        cSQL2 = cSQL2 + " ,fl.tabiva =" + Allt(Str(fl.tabiva,1))
+        cSQL2 = cSQL2 + " ,fl.vencimento =" + Allt(Str(fl.vencimento,3))
+        cSQL2 = cSQL2 + " ,fl.pais =" + Allt(Str(fl.pais,1))
+        cSQL2 = cSQL2 + " ,fl.no =" + Allt(Str(fl.no,10))
+        **logicos**
+        cSQL2 = cSQL2 + ",fl.operext=" + Iif(fl.operext,"1","0")
+        cSQL2 = cSQL2 + ",fl.nocredit=" + Iif(fl.nocredit,"1","0")
+        cSQL2 = cSQL2 + ",fl.sujirs=" + Iif(fl.sujirs,"1","0")
+        cSQL2 = cSQL2 + ",fl.inactivo=" + Iif(fl.inactivo,"1","0")
+        cSQL2 = cSQL2 + " WHERE ncont='" + NrCont + "'"
 
-			z = ""
-			If sfl.adding
-				z = fl.Conta
-			Else
-				z = Oldval("fl.conta")
-			Endif
+        z = ""
+        If sfl.adding
+          z = fl.Conta
+        Else
+          z = Oldval("fl.conta")
+        Endif
 
-			If u_sqlexec(cSQL2, "CrsFL_UPDATE")
-				cSQL9 = "UPDATE " + cBDs(nCount) + ".dbo.pc"
-				cSQL9 = cSQL9 + " set  conta ='" + Allt(fl.Conta) + "', ncont = '" + fl.ncont + "',descricao = '" + fl.Nome + "'"
-				cSQL9 = cSQL9 + " Where conta = '" + z + "' and ano =" + astr(m.mano)
+        If u_sqlexec(cSQL2, "CrsFL_UPDATE")
+          cSQL9 = "UPDATE " + cBDs(nCount) + ".dbo.pc"
+          cSQL9 = cSQL9 + " set  conta ='" + Allt(fl.Conta) + "', ncont = '" + fl.ncont + "',descricao = '" + fl.Nome + "'"
+          cSQL9 = cSQL9 + " Where conta = '" + z + "' and ano =" + astr(m.mano)
 
-				If u_sqlexec(cSQL9)
-					Messagebox("Fornecedor atualizado com sucesso na empresa " + cBDs[nCount] + "!",0,"Informação")
-				Else
-					Messagebox("(2)Ocorreu um erro.")
-				Endif
+          If u_sqlexec(cSQL9)
+            Messagebox("Fornecedor atualizado com sucesso na empresa " + cBDs[nCount] + "!",0,"Informação")
+          Else
+            Messagebox("(2)Ocorreu um erro.")
+          Endif
 
-			Else
-				Messagebox("Erro na atualização do fornecedor na empresa " + cBDs[nCount] + "!",0,"Erro")
-				*Strtofile(cSQL2, "C:\Users\jcosta\Desktop\ERRO_UPDATE.TXT")
-				lRESULT = .F.
-			Endif
+        Else
+          Messagebox("Erro na atualização do fornecedor na empresa " + cBDs[nCount] + "!",0,"Erro")
+          *Strtofile(cSQL2, "C:\Users\jcosta\Desktop\ERRO_UPDATE.TXT")
+          lRESULT = .F.
+        Endif
+      Endif
 		Endif
 	Else
 		*Messagebox(cSQL)
