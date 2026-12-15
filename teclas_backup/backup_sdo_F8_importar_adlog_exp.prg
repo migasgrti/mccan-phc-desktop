@@ -811,15 +811,20 @@ Do While !Eof("adlog")
 
 				If Left(Upper(cFicheiro),1) == "C"
 					cExec = ""
-					cExec = cExec + "Select * from fl where conta ='" + Allt(crsconta.Conta) + "'"
+					cExec = cExec + "Select top 1 * from fl where conta ='" + Allt(crsconta.Conta) + "' AND inactivo = 0 order by estab asc"
 					u_sqlexec(cExec,"CrsExec")
-					cSql = cSql + "," + astr(crsexec.estab)
 				Else
 					cExec = ""
-					cExec = cExec + "Select * from cl where conta ='" + Allt(crsconta.Conta) + "'"
+					cExec = cExec + "Select top 1 * from cl where conta ='" + Allt(crsconta.Conta) + "' AND inactivo = 0 order by estab asc"
 					u_sqlexec(cExec,"CrsExec")
-					cSql = cSql + "," + astr(crsexec.estab)
 				Endif
+
+				If Used("CrsExec") And Reccount("CrsExec") > 0
+					cSql = cSql + "," + astr(crsexec.estab)
+				Else
+					cSql = cSql + ",0"
+				Endif
+
 				cSql = cSql + ")"
 
 
@@ -1009,5 +1014,3 @@ Endif
 
 *Rename "\\lismewapp001\Common\Legacy\PHC\EXPORTADOS\" + Justfname(ImportFile) To "\\lismewapp001\Common\Legacy\PHC\EXPORTADOS\IMPORTADOS\" + Justfname(ImportFile)
 Messagebox("Todos os documentos foram importados com sucesso","Informação",64)
-
-

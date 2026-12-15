@@ -811,11 +811,11 @@ Do While !Eof("adlog")
 
 				If Left(Upper(cFicheiro),1) == "C"
 					cExec = ""
-					cExec = cExec + "Select * from fl where conta ='" + Allt(crsconta.Conta) + "' AND estab = 0 AND inactivo = 0"
+					cExec = cExec + "Select top 1 * from fl where conta ='" + Allt(crsconta.Conta) + "' AND inactivo = 0 order by estab asc"
 					u_sqlexec(cExec,"CrsExec")
 				Else
 					cExec = ""
-					cExec = cExec + "Select * from cl where conta ='" + Allt(crsconta.Conta) + "' AND estab = 0 AND inactivo = 0"
+					cExec = cExec + "Select top 1 * from cl where conta ='" + Allt(crsconta.Conta) + "' AND inactivo = 0 order by estab asc"
 					u_sqlexec(cExec,"CrsExec")
 				Endif
 				
