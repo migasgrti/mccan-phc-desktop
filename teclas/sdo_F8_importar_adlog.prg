@@ -420,8 +420,8 @@ Do While !Eof("adlog")
 	If InsertCC > 0
 		ValidaDoc = ADLOG.Adoc
 		ValidaNcont = ADLOG.Ncont
+    Prazopg2 = ""
 		InsertCC = 0
-		Skip -1 In "adlog"
 	Endif
 	*Messagebox("VALIDADOC =" + ValidaDoc + " DOCATUAL: " + ADLOG.Adoc + " RECNO: " + astr(Recno("ADLOG")) + " RECCOUNT: " + astr(Reccount("ADLOG")) )
 
@@ -482,13 +482,13 @@ Do While !Eof("adlog")
 
 
 
-		If Allt(ADLOG.Prazopg) == ""
-			Prazopg2 = ""
-			**Messagebox("é vazio")
-		Else
-			Prazopg2 = Right(Allt(ADLOG.Prazopg),3)
-			***Messagebox(Prazopg2)
-		Endif
+    * O prazo pode vir preenchido numa unica linha do documento.
+    If !Empty(ADLOG.Prazopg)
+      Prazopg2 = Right(Allt(ADLOG.Prazopg),3)
+      If !Isdigit(Left(Prazopg2,1))
+        Prazopg2 = Right(Prazopg2,2)
+      Endif
+    Endif
 		lOrdem = lOrdem + 1000
 		Ordem = Ordem + (lOrdem*10)
 
@@ -728,9 +728,9 @@ Do While !Eof("adlog")
 	Endif
 
 	If (ValidaDoc != ADLOG.Adoc Or ValidaNcont != ADLOG.Ncont) Or  (Recno("adlog") = Reccount("adlog"))												&& INSERT DO E CC/FC
-		If Recno("adlog") <> Reccount("adlog")
-			Skip -1 In ADLOG
-		Endif
+    If ValidaDoc != ADLOG.Adoc Or ValidaNcont != ADLOG.Ncont
+      Skip -1 In ADLOG
+    Endif
 
 		cFieldListC = "dostamp,dinome,dino,dilno,doctipo,docnome,adoc,data,mes,dia,ano,memissao,datadiva,pncont,ncont,ousrinis,usrinis,ousrhora,usrhora,u_ficheiro,u_arquivo"
 		If Flaged=1
@@ -994,7 +994,6 @@ Do While !Eof("adlog")
 					If Recno("adlog") <> Reccount("adlog")
 						**Messagebox("switch")
 						InsertCC = 1
-						Skip  In ADLOG
 					Endif
 					**Messagebox("SUCESSO CONTA CORRENTE")
 				Else
